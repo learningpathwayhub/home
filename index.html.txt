@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learning Pathways Hub — Practical learning resources, activity guides, and explainers for families.">
+  <title>Learning Pathways Hub</title>
+
+  <!-- Google Fonts: Lora (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & CSS VARIABLES
+       Clean, authentic editorial style — inspired by premium publishing & Squarespace
+       ========================================================================== */
+    :root {
+      --bg-main: #fbfaf7;
+      --bg-surface: #ffffff;
+      --bg-alt: #f1eadf;
+      --bg-dark: #10263a;
+      --bg-dark-surface: #17324d;
+      
+      --text-main: #17324d;
+      --text-muted: #5e7083;
+      --text-light: #ffffff;
+      --text-dark-muted: #cbd6de;
+      
+      --accent: #c96f45;
+      --accent-hover: #b25d35;
+      --accent-light: #fbeee8;
+      
+      --border-color: #e5dfd6;
+      --border-dark: #244a68;
+      
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Mode Override */
+    [data-theme="dark"] {
+      --bg-main: #0c1825;
+      --bg-surface: #132437;
+      --bg-alt: #172c42;
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #243a52;
+      
+      --accent: #e88659;
+      --accent-light: #2a1b14;
+    }
+
+    /* CSS Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    /* Layout Wrapper */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Typography Hierarchy */
+    h1, h2, h3, .brand, .quote {
+      font-family: var(--font-serif);
+      color: var(--text-main);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow svg {
+      flex-shrink: 0;
+    }
+
+    /* Buttons & Interactive Elements */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text-main);
+      color: #ffffff;
+      padding: 13px 24px;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #244a68;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .btn {
+      background: var(--accent);
+      color: #0c1825;
+    }
+
+    [data-theme="dark"] .btn:hover {
+      background: #f0956b;
+      color: #0c1825;
+    }
+
+    [data-theme="dark"] .recommendation a {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-left: 16px;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color var(--transition);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      margin-left: 28px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 90px 0 80px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color var(--transition);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+      line-height: 1.08;
+      max-width: 820px;
+      margin: 14px 0 20px;
+    }
+
+    .lead {
+      max-width: 700px;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* ==========================================================================
+       GUIDES SECTION
+       ========================================================================== */
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      margin: 6px 0 14px;
+      line-height: 1.15;
+    }
+
+    .intro {
+      color: var(--text-muted);
+      max-width: 720px;
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 32px 28px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: #c4b9a9;
+      box-shadow: 0 8px 24px rgba(23, 50, 77, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin: 12px 0;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .card a.read-more {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      transition: gap var(--transition);
+    }
+
+    .card a.read-more:hover {
+      color: var(--accent);
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       FEATURE / PARENT PERSPECTIVE
+       ========================================================================== */
+    .feature {
+      background: var(--bg-surface);
+      border-block: 1px solid var(--border-color);
+    }
+
+    .featurebox {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .quote {
+      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+      line-height: 1.3;
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    .small-text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .small-text + .small-text {
+      margin-top: 16px;
+    }
+
+    /* ==========================================================================
+       RESOURCES SECTION
+       ========================================================================== */
+    .resource {
+      background: var(--bg-dark-surface);
+      color: #ffffff;
+    }
+
+    .resource h2 {
+      color: #ffffff;
+    }
+
+    .resource .eyebrow {
+      color: #e8a17e;
+    }
+
+    .resource .intro {
+      color: #d7e1e8;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .resource-grid a {
+      background: var(--border-dark);
+      color: #ffffff;
+      padding: 22px 26px;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .resource-grid a:hover {
+      background: #315a79;
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       RECOMMENDATION SECTION
+       ========================================================================== */
+    .recommendation {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .recommendation-box {
+      max-width: 840px;
+    }
+
+    .recommendation a {
+      color: var(--text-main);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--transition);
+    }
+
+    .recommendation a:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       ABOUT SECTION
+       ========================================================================== */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-dark-muted);
+      padding: 44px 0;
+      font-size: 0.9rem;
+      border-top: 1px solid #1c3850;
+    }
+
+    footer a {
+      color: var(--text-dark-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 820px) {
+      .grid, .featurebox, .about, .resource-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav nav {
+        display: none;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER / NAVIGATION
+       ========================================================================== -->
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">
+        <!-- Clean SVG Logo Icon -->
+        <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        Learning Pathways Hub
+      </a>
+      
+      <nav>
+        <a href="#guides">Guides</a>
+        <a href="#resources">Resources</a>
+        <a href="#about">About</a>
+        <!-- Dark / Light Theme Toggle -->
+        <button class="theme-toggle" id="themeBtn" title="Toggle theme" onclick="toggleTheme()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="12 8 8 12 12 16 16 12 12 8"></polygon>
+          </svg>
+          Practical learning resources for families
+        </div>
+        <h1>Helping children learn with confidence — one small step at a time.</h1>
+        <p class="lead">A parent-friendly collection of ideas, explainers and activity guides designed to make everyday learning more useful, engaging and less stressful.</p>
+        <a class="btn" href="#guides">
+          Explore the guides
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FEATURED GUIDES SECTION
+         ========================================================================== -->
+    <section id="guides">
+      <div class="wrap">
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          Featured guides
+        </div>
+        <h2>Useful ideas parents can actually use</h2>
+        <p class="intro">We focus on practical learning problems: building confidence, strengthening foundational skills and turning ordinary moments into opportunities to learn.</p>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="eyebrow">Math at home</div>
+              <h3>How to Make Multiplication Practice Less Stressful</h3>
+              <p>Move beyond repetitive drills and help children understand multiplication through patterns, groups and everyday examples.</p>
+            </div>
+            <a href="#" class="read-more" onclick="alert('Opening guide: How to Make Multiplication Practice Less Stressful'); return false;">
+              Read guide 
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="eyebrow">Study skills</div>
+              <h3>Why Short Practice Sessions Can Beat Long Homework Blocks</h3>
+              <p>A practical look at spacing, consistency and manageable learning routines.</p>
+            </div>
+            <a href="#" class="read-more" onclick="alert('Opening guide: Why Short Practice Sessions Can Beat Long Homework Blocks'); return false;">
+              Read guide 
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="eyebrow">Everyday math</div>
+              <h3>5 Real-Life Situations That Teach Ratios and Proportions</h3>
+              <p>Recipes, shopping, maps and travel can make proportional reasoning easier to understand.</p>
+            </div>
+            <a href="#" class="read-more" onclick="alert('Opening guide: 5 Real-Life Situations That Teach Ratios and Proportions'); return false;">
+              Read guide 
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PARENT PERSPECTIVE SECTION
+         ========================================================================== -->
+    <section class="feature">
+      <div class="wrap featurebox">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Parent perspective
+          </div>
+          <div class="quote">“The best learning activities don't always look like lessons.”</div>
+        </div>
+        <div>
+          <p class="small-text">Children encounter mathematics and problem-solving throughout the day. Cooking, shopping, planning a trip or comparing quantities can all become useful opportunities to build reasoning skills.</p>
+          <p class="small-text">Our goal is to collect practical ideas families can adapt to their own routines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         LEARNING RESOURCES SECTION
+         ========================================================================== -->
+    <section id="resources" class="resource">
+      <div class="wrap">
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Learning resources
+        </div>
+        <h2>Start with the skill your child needs</h2>
+        <p class="intro">Explore simple starting points for foundational math and learning habits.</p>
+
+        <div class="resource-grid">
+          <a href="#">
+            Multiplication &amp; Times Tables
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#">
+            Fractions Made Practical
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#">
+            Word Problems &amp; Reasoning
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#">
+            Math Confidence &amp; Mindset
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FURTHER LEARNING / BRAINSTER RECOMMENDATION SECTION
+         ========================================================================== -->
+    <section class="recommendation">
+      <div class="wrap recommendation-box">
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Further learning
+        </div>
+        <h2>Looking for structured math support?</h2>
+        <p class="small-text" style="margin-top: 10px;">Some families prefer to supplement independent learning with a structured math program that provides guided instruction, regular practice and a clear learning progression.</p>
+        <p class="small-text">For families exploring that option, <a href="https://www.brainstermath.com/" target="_blank" rel="noopener">Brainster Math</a> offers structured online math learning for students.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT SECTION
+         ========================================================================== -->
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            About the hub
+          </div>
+          <h2>A small resource site with a useful purpose.</h2>
+        </div>
+        <div>
+          <p class="small-text">Learning Pathways Hub publishes practical guides, activity ideas and explanations that help families support learning outside the classroom.</p>
+          <p class="small-text">Our focus is simple: useful information that parents can understand quickly and apply in everyday learning situations.</p>
+          <p class="small-text">From foundational math skills to study habits and problem-solving, we aim to make learning feel more approachable for families.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer>
+    <div class="wrap footer-flex">
+      <div>© 2026 Learning Pathways Hub</div>
+      <div style="display: flex; gap: 20px;">
+        <a href="#about">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC
+       ========================================================================== -->
+  <script>
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      
+      const themeBtn = document.getElementById('themeBtn');
+      if (next === 'dark') {
+        themeBtn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        `;
+      } else {
+        themeBtn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
